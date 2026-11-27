@@ -6,7 +6,8 @@
 // the practical cost is not enforcement (nobody pursues a solo dev's newsletter) but studio
 // procurement, which looks for exactly this page before buying from a one-person company.
 //
-// SOURCE OF TRUTH for the copy: MrMiata workspace/2026-07-28_privacy-policy/PRIVACY-POLICY.md.
+// SOURCE OF TRUTH for the copy: projects/fabricator-studio/Business/Legal/2026-07-28_privacy-policy/
+// PRIVACY-POLICY.md in the workspace (it moved from workspace/2026-07-28_privacy-policy/).
 // Edit there first, then port, so the two never drift.
 //
 // THE PROCESSOR LIST IS AUDITED, NOT ASSUMED. Every entry was verified in this repo's source
@@ -60,7 +61,7 @@ const TRI = ['t-bone', 't-plasma', 't-ember'];
 let li = 0;
 const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
 
-const UPDATED = '29 August 2026';
+const UPDATED = '26 November 2026';
 
 const COLLECTED = [
   {
@@ -250,8 +251,19 @@ const RIGHTS = [
       <p class="pv-p">
         Where the software downloads a component the first time you use a feature, such as the
         machine learning model used for automatic skin weights, it tells you before it does, it
-        happens only because you asked for that feature, and it is fetched from the component's
-        publisher rather than from us.
+        happens only because you asked for that feature, and it is fetched from public hosts
+        such as GitHub, PyPI, PyTorch's download server and Hugging Face, never from our own
+        servers. For the skin weights model, the model comes from its publishers and its code
+        from our public copy on GitHub.
+      </p>
+      <p class="pv-p">
+        The Maya toolset's optional AI panel is the exception to the first point above. If you
+        use it, your prompts and the scene information it reads, which can include a picture of
+        your viewport, go from your machine to Anthropic, under your own API key and
+        Anthropic's privacy policy. None of it reaches us, and we never see your key. If the
+        panel drafts a bug report for you, it opens as an email to us that you can read and
+        edit first, and it reaches us only if you send it. Anthropic is your provider, not
+        ours, so it is not in the table below.
       </p>
       <p class="pv-p">
         Armature does contact our licence server when you sign in or activate, and the "If you

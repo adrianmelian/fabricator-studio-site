@@ -19,10 +19,13 @@ export default defineConfig({
   },
   // THE SITEMAP (Adrian, 2026-09-05: "how do we get more hits, like on searches"). Written at
   // build to /sitemap-index.xml and pointed at from robots.txt; Search Console reads it.
-  // The pages that carry noindex stay out of it, as does the /next/ redirect stub.
+  // The pages that carry noindex stay out of it, as does the /next/ redirect stub. So do the
+  // archived licence versions (/armature/eula/v1.0/ and the like, 2026-11-26), which are
+  // noindex so search lands on the current agreement.
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thank-you|discord|next)\/?$/.test(page),
+      filter: (page) =>
+        !/\/(thank-you|discord|next)\/?$/.test(page) && !/\/eula\/v[\d.]+\/?$/.test(page),
     }),
   ],
 });

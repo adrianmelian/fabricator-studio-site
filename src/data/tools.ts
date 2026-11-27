@@ -36,7 +36,7 @@ export const flagshipTools: FlagshipTool[] = [
   {
     name: 'AI Technical Artist (Reggie)',
     paras: [
-      'Connect your own AI and it turns into Reggie, the AI TA on call and trained on the FabricatorStudio Pipeline. Your AI TA proposes the fix and walks you through it. It can also report bugs directly to FabricatorStudio, pre-filled and ready to submit. Read-only, enforced in code. Automation-ready APIs to cover the rest of your workflow.',
+      'Connect your own AI and it turns into Reggie, the AI TA on call and briefed on the FabricatorStudio Pipeline. Your AI TA proposes the fix and walks you through it. It can also report bugs directly to FabricatorStudio, pre-filled and ready to submit. Read-only, enforced in code. Automation-ready APIs to cover the rest of your workflow.',
       'Like having a senior TA on call, minus the coffee runs.',
     ],
     href: '/docs/tools/your-ai-ta/',

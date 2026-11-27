@@ -1,0 +1,74 @@
+---
+// The site Terms of Use (2026-11-26). Same shape as /education/license/ and the EULA pages:
+// the text is RENDERED from src/legal/terms-of-use.md, never retyped here. Its source of
+// record is Business/Legal/2026-11-26_ai-disclaimers/terms-of-use.md in the workspace.
+//
+// No intro line under the title: section 2 of the Terms already points at each product's
+// agreement, and a header line saying the same would only repeat it.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NavBar from '../../components/NavBar.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/designed-doc.css';
+import { Content as Terms } from '../../legal/terms-of-use.md';
+
+const TITLE = 'TERMS';
+const TRI = ['t-bone', 't-plasma', 't-ember'];
+let li = 0;
+const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
+---
+<BaseLayout
+  title="Terms of Use | FabricatorStudio"
+  description="The terms of use for the fabricator.studio website."
+>
+  <NavBar />
+
+  <article class="dd eu">
+    <header class="dd-header">
+      <div class="dd-eyebrow">FABRICATORSTUDIO &middot; TERMS OF USE</div>
+      <h1 class="dd-title" aria-label={TITLE}>
+        {titleGlyphs.map((g) => <span class={g.cls}>{g.ch}</span>)}
+      </h1>
+      <p class="dd-summary">Version 1.0, effective 26 November 2026.</p>
+    </header>
+
+    <div class="eu-body">
+      <Terms />
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .eu { padding-bottom: 2rem; }
+  .eu .dd-header { align-items: center; text-align: center; }
+  .eu .dd-title { justify-content: center; }
+  .eu .dd-summary { margin-inline: auto; }
+
+  .eu-body {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    color: var(--bone-dim);
+  }
+
+  /* The source opens with its own H1; the designed header carries the page's one. */
+  .eu-body :global(h1) { display: none; }
+
+  .eu-body :global(h2),
+  .eu-body :global(h3) {
+    margin: 2.25rem 0 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--bone);
+    scroll-margin-top: 5rem;
+  }
+  .eu-body :global(p) { margin: 0 0 1rem; line-height: 1.75; text-wrap: pretty; }
+  .eu-body :global(strong) { color: var(--bone); }
+  .eu-body :global(a) { color: var(--bone); }
+  .eu-body :global(ul), .eu-body :global(ol) { margin: 0 0 1rem; padding-left: 1.5rem; line-height: 1.75; }
+  .eu-body :global(li) { margin-bottom: 0.5rem; }
+  .eu-body :global(hr) { border: 0; border-top: 1px solid var(--iron-2); margin: 2rem 0; }
+  .eu-body :global(code) { font-family: var(--font-mono); color: var(--bone); }
+</style>

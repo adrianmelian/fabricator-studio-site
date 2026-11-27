@@ -47,12 +47,13 @@ const FEATURES = [
     key: 'ember', eyebrow: 'On call', host: 'Maya', title: 'AI Technical Artist',
     img: reggie,
     alt: 'Reggie, the AI TA, answering a report that upper body controls disappeared, having read the build report and taken a viewport screenshot.',
-    body: 'Reggie is the AI TA on call, trained on the FabricatorStudio pipeline. Describe what broke and he proposes the fix, then walks you through it.',
+    body: 'Reggie is the AI TA on call, briefed on the FabricatorStudio pipeline. Describe what broke and he proposes the fix, then walks you through it.',
     bits: [
-      'Trained on the FabricatorStudio pipeline, not on general Maya trivia',
+      'Briefed on the FabricatorStudio pipeline, not on general Maya trivia',
       'Reads your build report and your viewport to see what you are seeing',
       'Reports bugs straight to FabricatorStudio, pre filled and ready to submit',
     ],
+    credit: 'Runs on your own Anthropic API key, under Anthropic\'s terms. AI answers can be wrong: read a fix before you run it.',
   },
   {
     key: 'cobalt', flip: true, eyebrow: 'Skeleton and weights, predicted', host: 'Maya',
@@ -64,7 +65,7 @@ const FEATURES = [
       'AutoSkin binds to the joints you choose, with weights predicted from the body rather than guessed from distance',
       'Runs on your own GPU',
     ],
-    credit: 'Powered by SkinTokens: AI autoregressive skinning.',
+    credit: 'Powered by SkinTokens: AI autoregressive skinning, a third-party model under its own license. Check what it proposes before you rely on it.',
   },
   {
     key: 'plasma', eyebrow: 'Animation rig authoring', host: 'Maya', title: 'Control Rig, Maya',

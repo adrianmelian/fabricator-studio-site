@@ -58,7 +58,7 @@ const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap'
           <div class="at-ways">
             <div class="at-way at-way--plasma">
               <div class="at-way__head"><span class="at-way__tag at-way__tag--plasma">BUILT-IN</span><h3 class="at-way__name">Reggie</h3></div>
-              <p class="at-way__line">The assistant built into the Bridge toolbar, docked and ready in the AI.TA panel, no setup.</p>
+              <p class="at-way__line">The assistant built into the Bridge toolbar, docked in the AI.TA panel. It runs on your own Anthropic API key.</p>
             </div>
             <div class="at-way at-way--ember">
               <div class="at-way__head"><span class="at-way__tag at-way__tag--ember">BYO CLIENT</span><h3 class="at-way__name">Connect Your AI</h3></div>
@@ -99,9 +99,9 @@ const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap'
     <section class="dd-panel" aria-labelledby="at-how">
       <div class="dd-panel__head">
         <h2 id="at-how" class="dd-label dd-label--plasma">How</h2>
-        <p class="dd-lede">Reggie needs no setup, or connect your own</p>
+        <p class="dd-lede">Reggie needs your Anthropic key, or connect your own</p>
       </div>
-      <p class="at-reggie"><b class="b-plasma">Reggie:</b> open the Bridge toolbar and use the AI.TA panel. That's it.</p>
+      <p class="at-reggie"><b class="b-plasma">Reggie:</b> set your Anthropic API key once (the AI.TA panel shows you how), then open the Bridge toolbar and use the AI.TA panel.</p>
       <p class="dd-prose at-lede">To connect your own client, use <b>Connect AI</b> under Settings on the toolbar strip. It starts a small local bridge that listens on <b class="b-plasma">loopback only</b> (127.0.0.1, default port 6292) and never talks to any server but the one on your own machine.</p>
       <ol class="dd-steps">
         <li class="dd-step dd-step--plasma"><span class="dd-step__num">1</span><p>In Maya, open the Bridge toolbar's <b>Settings zone</b> and click <b class="b-plasma">Connect AI</b> to open its popover.</p></li>
@@ -111,6 +111,7 @@ const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap'
         <li class="dd-step dd-step--ember at-step--verify"><span class="dd-step__num">5</span><p>In your client, ask it to <b class="b-ember">check your Fabricator rig's status</b>. If it answers with real details about your open scene, the connection is working.</p></li>
       </ol>
       <p class="at-note at-note--dim">Your client reaches the bridge through a small package, <b>fabricator-mcp</b> (installed and run via uvx), which relays each read-only call to the bridge over a local connection.</p>
+      <p class="at-note at-note--dim">Reggie uses your own Anthropic API key, set as the <b>ANTHROPIC_API_KEY</b> environment variable, and sends its requests from your machine straight to api.anthropic.com under Anthropic's terms; a client you connect works under its own provider's terms. AI answers can be wrong, so read a fix before you run it. Sections 10 and 10A of the <a href="/tools/eula/">Studio Pipeline EULA</a> cover both.</p>
     </section>
 
     <!-- HOW IT WORKS -->

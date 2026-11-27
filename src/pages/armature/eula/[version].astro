@@ -1,0 +1,104 @@
+---
+// Armature EULA versions by number: /armature/eula/v1.0/, v1.1/, v1.2/ (2026-11-26). The
+// current version has one too, so it keeps a fixed address once it is superseded.
+//
+// Every version a customer accepted stays reachable, so anyone holding an older Armature can
+// read the terms they agreed to. Each renders its own frozen file from src/legal/, never
+// retyped, under the same designed layout as /armature/eula/. The registry is
+// src/legal/versions.ts; a version added there also needs its file in BODIES below.
+//
+// noindex: search should land on the current agreement, not on one it replaced. That also
+// keeps these pages out of the sitemap (astro.config.mjs).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NavBar from '../../../components/NavBar.astro';
+import Footer from '../../../components/Footer.astro';
+import LegalVersions from '../../../components/LegalVersions.astro';
+import '../../../styles/designed-doc.css';
+import { ARMATURE_EULA } from '../../../legal/versions';
+import { Content as V1_0 } from '../../../legal/armature-eula-v1.0.md';
+import { Content as V1_1 } from '../../../legal/armature-eula-v1.1.md';
+import { Content as V1_2 } from '../../../legal/armature-eula-v1.2.md';
+
+export function getStaticPaths() {
+  return ARMATURE_EULA.archived.map((a) => ({
+    params: { version: `v${a.version}` },
+    props: { version: a.version, effective: a.effective },
+  }));
+}
+
+const BODIES: Record<string, typeof V1_0> = { '1.0': V1_0, '1.1': V1_1, '1.2': V1_2 };
+const { version, effective } = Astro.props;
+const Eula = BODIES[version];
+if (!Eula) throw new Error(`No archived Armature EULA file for version ${version}`);
+
+const TITLE = 'EULA';
+const TRI = ['t-bone', 't-plasma', 't-ember'];
+let li = 0;
+const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
+---
+<BaseLayout
+  title={`Armature EULA, version ${version} | FabricatorStudio`}
+  description={`Version ${version} of the Armature end user licence agreement.`}
+  noindex
+>
+  <NavBar />
+
+  <article class="dd eu">
+    <header class="dd-header">
+      <div class="dd-eyebrow">ARMATURE &middot; END USER LICENCE AGREEMENT</div>
+      <h1 class="dd-title" aria-label={TITLE}>
+        {titleGlyphs.map((g) => <span class={g.cls}>{g.ch}</span>)}
+      </h1>
+      <p class="dd-summary">Version {version}, effective {effective}.</p>
+      <LegalVersions doc={ARMATURE_EULA} archived={version} />
+    </header>
+
+    <div class="eu-body">
+      <Eula />
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* The same rules as /armature/eula/, so an archived version reads exactly as it did. */
+  .eu { padding-bottom: 2rem; }
+  .eu .dd-header { align-items: center; text-align: center; }
+  .eu .dd-title { justify-content: center; }
+  .eu .dd-summary { margin-inline: auto; }
+
+  .eu-body {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    color: var(--bone-dim);
+  }
+
+  /* The source markdown opens with its own H1; the designed header carries the page's one. */
+  .eu-body :global(h1) { display: none; }
+
+  .eu-body :global(h3) {
+    margin: 2.25rem 0 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--bone);
+    scroll-margin-top: 5rem;
+  }
+  .eu-body :global(p) { margin: 0 0 1rem; line-height: 1.75; text-wrap: pretty; }
+  .eu-body :global(strong) { color: var(--bone); }
+  .eu-body :global(a) { color: var(--bone); }
+  .eu-body :global(ul), .eu-body :global(ol) { margin: 0 0 1rem; padding-left: 1.5rem; line-height: 1.75; }
+  .eu-body :global(li) { margin-bottom: 0.5rem; }
+  .eu-body :global(hr) { border: 0; border-top: 1px solid var(--iron-2); margin: 2rem 0; }
+  .eu-body :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.9375rem; }
+  .eu-body :global(th), .eu-body :global(td) {
+    border: 1px solid var(--iron-2);
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .eu-body :global(th) { background: var(--iron-2); color: var(--bone); }
+  .eu-body :global(code) { font-family: var(--font-mono); color: var(--bone); }
+</style>

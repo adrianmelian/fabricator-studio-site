@@ -1,0 +1,98 @@
+---
+// Studio Pipeline EULA versions by number: /tools/eula/v2.0/, v2.1/ (2026-11-26). Section 22
+// of 2.1 promises earlier versions stay available here. The current version has a page too,
+// so it keeps a fixed address once it is superseded.
+//
+// Same arrangement as src/pages/armature/eula/[version].astro: each accepted version renders
+// its own frozen file from src/legal/, never retyped, under the /tools/eula/ layout. The
+// registry is src/legal/versions.ts; a version added there also needs its file in BODIES.
+//
+// Versions of the toolset before 2.0 were under the Business Source License 1.1. The site
+// only ever summarised it (the old /licensing/ page); the text itself lived in the toolset
+// repository, so there is no pre-2.0 page here.
+//
+// noindex, and so out of the sitemap (astro.config.mjs).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NavBar from '../../../components/NavBar.astro';
+import Footer from '../../../components/Footer.astro';
+import LegalVersions from '../../../components/LegalVersions.astro';
+import '../../../styles/designed-doc.css';
+import { PIPELINE_EULA } from '../../../legal/versions';
+import { Content as V2_0 } from '../../../legal/pipeline-eula-v2.0.md';
+import { Content as V2_1 } from '../../../legal/pipeline-eula-v2.1.md';
+
+export function getStaticPaths() {
+  return PIPELINE_EULA.archived.map((a) => ({
+    params: { version: `v${a.version}` },
+    props: { version: a.version, effective: a.effective },
+  }));
+}
+
+const BODIES: Record<string, typeof V2_0> = { '2.0': V2_0, '2.1': V2_1 };
+const { version, effective } = Astro.props;
+const Eula = BODIES[version];
+if (!Eula) throw new Error(`No archived Studio Pipeline EULA file for version ${version}`);
+
+const TITLE = 'EULA';
+const TRI = ['t-bone', 't-plasma', 't-ember'];
+let li = 0;
+const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
+---
+<BaseLayout
+  title={`Studio Pipeline EULA, version ${version} | FabricatorStudio`}
+  description={`Version ${version} of the Studio Pipeline end user licence agreement.`}
+  noindex
+>
+  <NavBar />
+
+  <article class="dd eu">
+    <header class="dd-header">
+      <div class="dd-eyebrow">STUDIO PIPELINE &middot; END USER LICENCE AGREEMENT</div>
+      <h1 class="dd-title" aria-label={TITLE}>
+        {titleGlyphs.map((g) => <span class={g.cls}>{g.ch}</span>)}
+      </h1>
+      <p class="dd-summary">Version {version}, effective {effective}.</p>
+      <LegalVersions doc={PIPELINE_EULA} archived={version} />
+    </header>
+
+    <div class="eu-body">
+      <Eula />
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* The same rules as /tools/eula/, so an archived version reads exactly as it did. */
+  .eu { padding-bottom: 2rem; }
+  .eu .dd-header { align-items: center; text-align: center; }
+  .eu .dd-title { justify-content: center; }
+  .eu .dd-summary { margin-inline: auto; }
+
+  .eu-body {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    color: var(--bone-dim);
+  }
+
+  /* The source markdown opens with its own H1; the designed header carries the page's one. */
+  .eu-body :global(h1) { display: none; }
+
+  .eu-body :global(h3) {
+    margin: 2.25rem 0 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--bone);
+    scroll-margin-top: 5rem;
+  }
+  .eu-body :global(p) { margin: 0 0 1rem; line-height: 1.75; text-wrap: pretty; }
+  .eu-body :global(strong) { color: var(--bone); }
+  .eu-body :global(a) { color: var(--bone); }
+  .eu-body :global(ul), .eu-body :global(ol) { margin: 0 0 1rem; padding-left: 1.5rem; line-height: 1.75; }
+  .eu-body :global(li) { margin-bottom: 0.5rem; }
+  .eu-body :global(hr) { border: 0; border-top: 1px solid var(--iron-2); margin: 2rem 0; }
+  .eu-body :global(code) { font-family: var(--font-mono); color: var(--bone); }
+</style>

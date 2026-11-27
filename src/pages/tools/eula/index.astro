@@ -12,18 +12,34 @@
 // Written 2026-09-02 for 2.0. BSL 1.1 cannot express a subscription, which is the whole
 // reason this document exists; section 6 is the part that keeps every 1.x holder's grant
 // intact, and it is the section to check first if anyone ever proposes an edit.
+//
+// VERSION 2.1, 2026-11-26, on Adrian's ruling that day: a disclaimer for AI-assisted results
+// "anywhere it needs to be", made in the same words as Armature 1.2, the two documents being
+// edited together. Additions only: new section 10A (AI-assisted features and third-party
+// models), one paragraph in section 10 naming Anthropic as the AI panel's provider under your
+// own key and its terms and charges as between you and Anthropic, 10A added to the section 17
+// survival list, one sentence in the plain summary, and the version line plus a paragraph
+// after it saying what 2.1 reaches: versions published and subscriptions started on or after
+// the effective date, and an existing subscription from its first renewal after notice. 2.0
+// keeps governing what was received under it (section 22), and section 22 promises earlier
+// versions stay available, which is /tools/eula/v2.0/. The text came from
+// Business/Legal/2026-11-26_ai-disclaimers/pipeline-eula-v2.1.md, after review, copied here
+// byte for byte.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import NavBar from '../../../components/NavBar.astro';
 import Footer from '../../../components/Footer.astro';
+import LegalVersions from '../../../components/LegalVersions.astro';
 import '../../../styles/designed-doc.css';
 import { Content as Eula } from '../../../legal/pipeline-eula.md';
+// Earlier accepted versions stay readable at /tools/eula/v<version>/ ([version].astro).
+import { PIPELINE_EULA } from '../../../legal/versions';
 
 const TITLE = 'EULA';
 const TRI = ['t-bone', 't-plasma', 't-ember'];
 let li = 0;
 const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
 
-const UPDATED = 'Version 2.0, effective on the release of Studio Pipeline 2.0';
+const UPDATED = 'Version 2.1, effective 26 November 2026';
 ---
 <BaseLayout
   title="Studio Pipeline EULA | FabricatorStudio"
@@ -38,6 +54,7 @@ const UPDATED = 'Version 2.0, effective on the release of Studio Pipeline 2.0';
         {titleGlyphs.map((g) => <span class={g.cls}>{g.ch}</span>)}
       </h1>
       <p class="dd-summary">A subscription, one Seat per artist. {UPDATED}.</p>
+      <LegalVersions doc={PIPELINE_EULA} />
       <p class="eu-crumb">
         Prices and Tiers are on the <a href="/pricing/">pricing page</a>, and what activation sends
         is in the <a href="/privacy/">privacy policy</a>. Neither lives in the licence on purpose:

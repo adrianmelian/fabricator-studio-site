@@ -21,20 +21,33 @@
 // edit to 1.0. Section 17 means Armature 1.0 holders keep the unconditional promise they
 // accepted.
 //
+// VERSION 1.2, 2026-11-26, on Adrian's ruling that day: a disclaimer for AI-assisted results
+// "anywhere it needs to be". Additions only: new section 10A (AI-assisted features and
+// third-party models: results can be wrong, check them before relying on them, third-party
+// models belong to their authors, and a generated result is Your Output under section 4), 10A
+// added to the section 13 survival list, and one sentence in the plain summary. No other
+// section changed. The text came from Business/Legal/2026-11-26_ai-disclaimers/
+// armature-eula-v1.2.md, after review, and is copied here byte for byte. 1.0 and 1.1 stay
+// readable at /armature/eula/v1.0/ and /v1.1/, so every holder can still read what they
+// accepted.
+//
 // Verified against the delivery independently: 20 numbered sections, section 7 runs a to f,
 // zero em-dashes, no draft or 0.x markers, no Early Access, no PyInstaller.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import NavBar from '../../../components/NavBar.astro';
 import Footer from '../../../components/Footer.astro';
+import LegalVersions from '../../../components/LegalVersions.astro';
 import '../../../styles/designed-doc.css';
 import { Content as Eula } from '../../../legal/armature-eula.md';
+// Earlier accepted versions stay readable at /armature/eula/v<version>/ ([version].astro).
+import { ARMATURE_EULA } from '../../../legal/versions';
 
 const TITLE = 'EULA';
 const TRI = ['t-bone', 't-plasma', 't-ember'];
 let li = 0;
 const titleGlyphs = TITLE.split('').map((ch) => ({ ch, cls: ch === ' ' ? 't-gap' : TRI[li++ % 3] }));
 
-const UPDATED = 'Version 1.1, effective 2 September 2026';
+const UPDATED = 'Version 1.2, effective 26 November 2026';
 ---
 <BaseLayout
   title="Armature EULA | FabricatorStudio"
@@ -49,6 +62,7 @@ const UPDATED = 'Version 1.1, effective 2 September 2026';
         {titleGlyphs.map((g) => <span class={g.cls}>{g.ch}</span>)}
       </h1>
       <p class="dd-summary">One licence, two grants. {UPDATED}.</p>
+      <LegalVersions doc={ARMATURE_EULA} />
       <p class="eu-crumb">
         Prices are on the <a href="/pricing/">pricing page</a>, and what activation sends is in
         the <a href="/privacy/">privacy policy</a>. Neither lives in the licence on purpose: on a

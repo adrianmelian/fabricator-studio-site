@@ -1,6 +1,6 @@
 # ARMATURE END USER LICENSE AGREEMENT
 
-**Version 1.1. Effective 2026-09-02. FabricatorStudio LLC, Westminster, Colorado.**
+**Version 1.2. Effective 2026-11-26. FabricatorStudio LLC, Westminster, Colorado.**
 
 This Agreement is between you and FabricatorStudio LLC ("FabricatorStudio", "we", "us"). It
 covers Armature, the desktop application, including updates we provide to you.
@@ -25,6 +25,10 @@ separate Education License and section 3.8 tells you so. Your students are free 
 You can install Armature and use it without an account. Creating an account is required before
 you export for the first time. Armature contacts our servers to check licensing. It does not
 send us your models, your projects, or your work.
+
+Features that propose skeletons and skin weights for you, including third-party AI models that
+run on your own computer, can get things wrong, so check what they propose before you rely on
+it. Section 10A says what we are and are not responsible for.
 
 Everything you make with Armature is yours, with no conditions and no attribution required.
 
@@ -239,6 +243,30 @@ component.
 The notices file supplied with Armature identifies each of these components, says which of them we
 distribute and which you obtain yourself, and includes the full text of every license named here.
 
+### 10A. AI-assisted features and third-party models
+
+This section covers every Armature feature that generates a result for you automatically. Some
+of those features use machine-learning models, for example SkinTokens, which proposes skin
+weights and whole skeletons. Others, for example Geodesic Voxel, compute their results by fixed
+rules without a model.
+
+**Generated results can be wrong.** Skin weights, skeletons, joint placements, and any other
+result Armature generates for you may be inaccurate, incomplete, or unsuitable for your purpose.
+Review them before you rely on them or deliver them to anyone else.
+
+**Third-party models belong to their authors.** The machine-learning models those features
+use, and their model weights and training data, were created by third parties and are
+published by their authors under their own licenses, as section 10 describes. We did not create
+or train them. We make no warranty about them, including about their provenance or the data
+they were trained on, and we accept no responsibility for them.
+
+**You are responsible for your inputs and for how you use the results.** You are responsible
+for having the right to use the meshes and other material you load into Armature. What you do
+with a generated result is your decision.
+
+A generated result is Your Output, and section 4 applies to it. Sections 14 and 15 apply to
+every feature this section covers, in full.
+
 ### 11. Updates
 
 We may provide updates. We are not obliged to. Updates are covered by this Agreement unless
@@ -256,7 +284,7 @@ and do not fix the breach within thirty days of us telling you about it. We may 
 revoke a License Key or Account for breach of section 7(c) or 7(d).
 
 On termination you must stop using Armature and remove it from your systems. Sections 4, 8, 9,
-10, 14, 15, 16, and 18 survive termination.
+10, 10A, 14, 15, 16, and 18 survive termination.
 
 ### 14. Warranty disclaimer
 

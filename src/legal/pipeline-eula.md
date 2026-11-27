@@ -1,7 +1,8 @@
 # STUDIO PIPELINE END USER LICENSE AGREEMENT
 
-**Version 2.0. Effective on the day Studio Pipeline 2.0 is published, and applying to Studio
-Pipeline 2.0 and every later version. FabricatorStudio LLC, Westminster, Colorado.**
+**Version 2.1. Effective 2026-11-26. It applies to versions of the Studio Pipeline published
+on or after that date and to subscriptions started on or after that date. FabricatorStudio
+LLC, Westminster, Colorado.**
 
 This Agreement is between you and FabricatorStudio LLC ("FabricatorStudio", "we", "us"). It
 covers the Studio Pipeline: the FabricatorStudio tools for Autodesk Maya, FS Control Rig -
@@ -14,6 +15,10 @@ install or use it.
 2.0.** Those were published under the Business Source License 1.1 and they stay there,
 permanently. Section 6 says so in full, and nothing in this Agreement reaches back to change
 what you already hold.
+
+**Version 2.0 of this Agreement continues to govern the versions of the Studio Pipeline you
+received under it.** For an existing subscription, version 2.1 applies from the first renewal
+after we tell you about it. Section 22 says so in full.
 
 ### 1. Plain summary
 
@@ -44,6 +49,10 @@ Section 3.6 says it exactly and section 5 says what it does and does not touch.
 The Studio Pipeline contacts our servers to check licensing. **It does not send us your
 scenes, your rigs, your meshes, or your work.** It keeps working for thirty days when it
 cannot reach us, so an outage on our side does not stop yours.
+
+AI features, including the AI panel, which runs on your own Anthropic API key, can get things
+wrong, so check what they give you before you rely on it. Sections 10 and 10A say what we are
+and are not responsible for.
 
 ### 2. Definitions
 
@@ -311,8 +320,41 @@ provider's terms and privacy policy. **FabricatorStudio is not in that path**: w
 receive, route, store, or see any of it, and we never receive your API key. We do not write
 your API key to disk, to Maya preferences, or to any file.
 
+The panel works with Anthropic. It reads your key from the `ANTHROPIC_API_KEY` environment
+variable and sends its requests to api.anthropic.com, under your own Anthropic account. **Your
+use of it is governed by Anthropic's terms and policies, and we are not responsible for
+Anthropic's service or for what its models return.** Anthropic charges your account for that
+use, and those charges are between you and Anthropic. If you connect your own AI client to the
+Studio Pipeline instead, the same applies to that client and its provider.
+
 The panel reads your scene; it does not modify it. Model output is generated text and may be
 wrong. Section 18 applies to it in full, and you are responsible for what you do with it.
+
+### 10A. AI-assisted features and third-party models
+
+This section covers every part of the Studio Pipeline that generates a result for you
+automatically. Some of those parts use machine-learning models, for example AutoSkin, which
+proposes skin weights and skeletons, and the AI panel in section 10, which answers questions and
+suggests scripts. Others compute their results by fixed rules without a model.
+
+**Generated results can be wrong.** Skin weights, skeletons, scripts, answers, and any other
+result the Studio Pipeline generates for you may be inaccurate, incomplete, or unsuitable for
+your purpose. Review them before you rely on them, and read a script before you run it.
+
+**Third-party models belong to their authors.** The machine-learning models those features
+use, and their model weights and training data, were created by third parties. They are
+published by their authors under their own licenses, as section 16 describes, or provided by
+your AI provider under its own terms, as section 10 describes. We did not create or train them.
+We make no warranty about them, including about their provenance or the data they were trained
+on, and we accept no responsibility for them.
+
+**You are responsible for your inputs and for how you use the results.** You are responsible
+for having the right to use the scenes and other material you work on with these features,
+including the right to send it to your AI provider when you use the AI panel. What you do with
+a generated result is your decision.
+
+A generated result is Your Output, and section 7 applies to it. Sections 18 and 19 apply to
+every feature this section covers, in full.
 
 ### 11. Updates
 
@@ -403,8 +445,8 @@ Ending a subscription is not a termination of this Agreement, and its effects ar
 section 5, not here.
 
 On termination of this Agreement you must stop using the parts of the Studio Pipeline that
-require a Seat and remove them from your systems. Sections 5, 6, 7, 14, 15, 16, 18, 19, 20, 23,
-and 25 survive termination.
+require a Seat and remove them from your systems. Sections 5, 6, 7, 10A, 14, 15, 16, 18, 19, 20,
+23, and 25 survive termination.
 
 ### 18. Warranty disclaimer
 

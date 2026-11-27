@@ -1,0 +1,39 @@
+---
+// One plain line under a licence page's title (2026-11-26). Two forms:
+//
+//   archived="1.0"  on an archive page: which version this is, what it still governs, and
+//                   where the current one is. The archive page of the CURRENT version (its
+//                   permalink) says only that it is the current version.
+//   (no archived)   on the current page: links to the earlier versions, or nothing at all
+//                   when there are none yet.
+//
+// Deliberately quiet: no "new", no "updated", no changelog. The registry is
+// src/legal/versions.ts.
+import { type LegalDoc, archiveHref, earlierVersions } from '../legal/versions';
+
+interface Props { doc: LegalDoc; archived?: string }
+const { doc, archived } = Astro.props;
+const earlier = earlierVersions(doc);
+---
+{archived ? (
+  archived === doc.current ? (
+    <p class="lv">This is version {archived}, the <a href={doc.base}>current version</a>.</p>
+  ) : (
+    <p class="lv">
+      This is version {archived}. {doc.continues} The current version is{' '}
+      <a href={doc.base}>{doc.current}</a>.
+    </p>
+  )
+) : earlier.length > 0 && (
+  <p class="lv">
+    Earlier versions:{' '}
+    {earlier.map((e, i) => (
+      <>{i > 0 && ', '}<a href={archiveHref(doc, e.version)}>{e.version}</a></>
+    ))}.
+  </p>
+)}
+
+<style>
+  .lv { margin: 0 auto; max-width: 44rem; font-size: 0.875rem; line-height: 1.6; color: var(--bone-faint); text-wrap: balance; }
+  .lv a { color: var(--bone); }
+</style>

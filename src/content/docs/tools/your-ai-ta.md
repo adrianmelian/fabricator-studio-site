@@ -11,7 +11,7 @@ FabricatorStudio ships with an AI technical artist that can actually read your o
 
 It comes two ways, over the same read-only bridge:
 
-- **Reggie** is the assistant built into the Bridge toolbar. He is docked and ready in the AI.TA panel, no setup.
+- **Reggie** is the assistant built into the Bridge toolbar. He is docked in the AI.TA panel and runs on your own Anthropic API key.
 - **Connect Your AI** points your own client (Claude Code, Claude Desktop, Cursor, or any MCP client) at the same bridge, so you bring your own model and key.
 
 Either way it is read-only by construction: it can see everything and touch nothing. When something needs changing it gives you the fix to run, so every edit to your scene stays in your hands. Your model, your key, your machine.
@@ -27,7 +27,7 @@ Reach for your AI TA when:
 It reads scene summaries, build reports, component details, and node state through a read-only operation registry, so it grounds every answer in what is really in your file.
 
 ## How
-Reggie needs no setup: open the Bridge toolbar and use the AI.TA panel.
+Reggie needs your Anthropic API key, set once (the AI.TA panel shows you how). Then open the Bridge toolbar and use the AI.TA panel.
 
 To connect your own client, use **Connect AI** under Settings on the toolbar strip. It starts a small local bridge that listens on loopback only (`127.0.0.1`, default port 6292) and never talks to any server but the one on your own machine.
 

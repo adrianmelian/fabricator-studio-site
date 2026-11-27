@@ -104,8 +104,13 @@ for (const f of htmlFiles) {
 //      named in that file" instead, which is both more accurate and needs no exemption at
 //      all. This page is exempt so a contract can state facts about OTHER people's
 //      licences. It is not a place to make a loose claim about ours.
+//   5. The archived versions of those two agreements (/armature/eula/v1.0/, /tools/eula/v2.0/
+//      and so on, 2026-11-26) are the same contracts at an earlier version, rendered from
+//      frozen files, so they carry the same third-party facts and the same exemption. The
+//      version segment must look like v<digits and dots>, so no other page under eula/ is
+//      exempted by accident.
 const LIC = /open[\s-]+source|apache/i;
-const LIC_EXEMPT_PAGE = /[\\/](licensing|armature[\\/]eula|tools[\\/]eula)[\\/]index\.html$/;
+const LIC_EXEMPT_PAGE = /[\\/](licensing|armature[\\/]eula(?:[\\/]v[\d.]+)?|tools[\\/]eula(?:[\\/]v[\d.]+)?)[\\/]index\.html$/;
 const FOUR_YEAR = 'Every version becomes fully open source four years after it ships, automatically.';
 for (const f of htmlFiles) {
   if (LIC_EXEMPT_PAGE.test(f)) continue;
